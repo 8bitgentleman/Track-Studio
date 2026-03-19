@@ -7,6 +7,7 @@ using Toolbox.Core;
 using GLFrameworkEngine;
 using System.Reflection;
 using MapStudio.UI;
+using System.Runtime.InteropServices;
 
 namespace Track_Studio_Launcher
 {
@@ -31,7 +32,16 @@ namespace Track_Studio_Launcher
             var asssemblyVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
             UIFramework.Framework wnd = new UIFramework.Framework(new MainWindow(), mode, asssemblyVersion, "Launcher", 700, 500);
-            wnd.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                wnd.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
+            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+            {
+                var assemblyDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                var iconPath = Path.Combine(assemblyDir, "Icon.ico");
+                if (File.Exists(iconPath))
+                    wnd.Icon = new System.Drawing.Icon(
+                        System.IO.File.Open(iconPath, FileMode.Open), 256, 256);
+            }
             wnd.VSync = OpenTK.VSyncMode.On;
             wnd.Run();
         }

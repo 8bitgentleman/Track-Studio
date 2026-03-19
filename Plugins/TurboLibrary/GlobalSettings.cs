@@ -58,7 +58,7 @@ namespace TurboLibrary
         public static string GetContentPath(string relativePath)
         {
             //if using linux, change directory case for MK8D
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && IsMK8D)
+            if ((RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) && IsMK8D)
             {
                 var dirs = relativePath.Split('/');
                 relativePath = "";

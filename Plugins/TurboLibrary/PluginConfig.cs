@@ -90,7 +90,7 @@ namespace TurboLibrary
         public static bool IsValidGamePath(string path)
         {
             if (File.Exists(System.IO.Path.Combine(path,"data","objflow.byaml"))) return true;
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && File.Exists(System.IO.Path.Combine(path,"Data","objflow.byaml"))) return true;
+            if ((RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) && File.Exists(System.IO.Path.Combine(path,"Data","objflow.byaml"))) return true;
             return false;
         }
 

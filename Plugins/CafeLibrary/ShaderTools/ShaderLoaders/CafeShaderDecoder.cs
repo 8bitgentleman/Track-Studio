@@ -10,6 +10,7 @@ using System.Diagnostics;
 using GLFrameworkEngine;
 using OpenTK;
 using OpenTK.Graphics.OpenGL;
+using System.Runtime.InteropServices;
 
 namespace CafeLibrary.Rendering
 {
@@ -196,8 +197,10 @@ namespace CafeLibrary.Rendering
             foreach (var stage in stages)
                 File.WriteAllBytes(Path.Combine(Runtime.ExecutableDir,"GFD",stage.Name), stage.Data);
 
+            string shaderDecompilerExe = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                ? "GFD/gx2shader-decompiler.exe" : "GFD/gx2shader-decompiler";
             ProcessStartInfo start = new ProcessStartInfo();
-            start.FileName = "GFD/gx2shader-decompiler.exe";
+            start.FileName = shaderDecompilerExe;
             start.WorkingDirectory = System.IO.Path.Combine(Runtime.ExecutableDir, "GFD");
             foreach (var stage in stages)
             {
@@ -262,8 +265,10 @@ namespace CafeLibrary.Rendering
         {
             string remapFlags = "";
 
+            string spirvCrossExe = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                ? "GFD/spirv-cross.exe" : "GFD/spirv-cross";
             ProcessStartInfo start = new ProcessStartInfo();
-            start.FileName = $"GFD/spirv-cross.exe";
+            start.FileName = spirvCrossExe;
             start.WorkingDirectory = Runtime.ExecutableDir;
             start.Arguments = $"{AddQuotesIfRequired(filePath)} {remapFlags} --no-es --extension GL_ARB_shader_storage_buffer_object --extension GL_ARB_separate_shader_objects --no-420pack-extension --no-support-nonzero-baseinstance --version 440 --output {AddQuotesIfRequired(output)}";
             start.UseShellExecute = false;

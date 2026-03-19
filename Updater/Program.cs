@@ -2,6 +2,7 @@
 using System.Threading;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Updater
 {
@@ -45,12 +46,19 @@ namespace Updater
             }
         }
 
+        static string GetExecutableName(string baseName)
+        {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                return baseName + ".exe";
+            return baseName;
+        }
+
         static void BootLauncher()
         {
             Console.WriteLine("Booting...");
 
             Thread.Sleep(3000);
-            System.Diagnostics.Process.Start(Path.Combine(execDirectory, "TrackStudioLauncher.exe"));
+            System.Diagnostics.Process.Start(Path.Combine(execDirectory, GetExecutableName("TrackStudioLauncher")));
         }
 
         static void Boot()
@@ -58,7 +66,7 @@ namespace Updater
             Console.WriteLine("Booting...");
 
             Thread.Sleep(3000);
-            System.Diagnostics.Process.Start(Path.Combine(execDirectory, "TrackStudio.exe"));
+            System.Diagnostics.Process.Start(Path.Combine(execDirectory, GetExecutableName("TrackStudio")));
         }
     }
 }
